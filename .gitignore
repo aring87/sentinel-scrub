@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.vault
+.test-vault/
+.qa-vault/
+scrubbed-*
