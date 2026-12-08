@@ -13,9 +13,9 @@ from dataclasses import dataclass
 MAX_BYTES = 25 * 1024 * 1024
 TOKEN = re.compile(r"\{\{SCRUB_[^{}\r\n]+\}\}")
 DEFAULT_FIELDS = """Account, AccountName, AccountUPN, User, UserName, UserPrincipalName,
-UserId, AccountObjectId, AccountSid, DisplayName, GivenName, Surname, Email,
+UserId, UserDisplayName, AccountObjectId, AccountSid, DisplayName, GivenName, Surname, Email,
 Mail, Computer, ComputerName, Host, HostName, DeviceName, DeviceId,
-TenantId, AADTenantId, WorkspaceId, SubscriptionId, ResourceId, _ResourceId,
+TenantId, AADTenantId, WorkspaceId, SubscriptionId, AppId, ResourceId, _ResourceId,
 IncidentId, IncidentNumber, IncidentName, SystemAlertId, AlertId,
 IPAddress, IP, SourceIP, DestinationIP, ClientIP, RemoteIP, PrivateIP,
 Phone, PhoneNumber, MobilePhone, Address, StreetAddress,
@@ -25,6 +25,33 @@ CommandLine, ProcessCommandLine, FolderPath, FilePath"""
 
 def normalized(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+def field_kind(field: str) -> str:
+    """Describe removed values without disclosing them in the chatbot export."""
+    key = normalized(field)
+    groups = {
+        "IP": "IPAddress IP SourceIP DestinationIP ClientIP RemoteIP PrivateIP",
+        "ACCOUNT": "Account AccountName AccountUPN User UserName UserPrincipalName UserId UserDisplayName AccountObjectId AccountSid DisplayName GivenName Surname Email Mail",
+        "HOST": "Computer ComputerName Host HostName DeviceName DeviceId",
+        "TENANT": "TenantId AADTenantId",
+        "WORKSPACE": "WorkspaceId",
+        "SUBSCRIPTION": "SubscriptionId",
+        "APP": "AppId",
+        "INCIDENT": "IncidentId IncidentNumber IncidentName",
+        "ALERT": "SystemAlertId AlertId",
+        "RESOURCE": "ResourceId _ResourceId",
+        "SECRET": "Password Secret Token AccessToken RefreshToken ApiKey Authorization",
+        "COMMAND": "CommandLine ProcessCommandLine",
+        "PATH": "FolderPath FilePath",
+        "PHONE": "Phone PhoneNumber MobilePhone",
+        "ADDRESS": "Address StreetAddress",
+    }
+    for kind, names in groups.items():
+        members = {normalized(name) for name in names.split()}
+        if key in members or (key.endswith("s") and key[:-1] in members):
+            return kind
+    return "FIELD"
 
 
 @dataclass
@@ -80,7 +107,7 @@ class Scrubber:
         add(r"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)", "SSN")
         add(r"\b(?:[a-z]:\\|\\\\)[^\r\n\"'<>|]+", "PATH")
         # Validate candidate IPs to avoid matching timestamps and invalid addresses.
-        for match in re.finditer(r"(?<![\w.:])(?:\d{1,3}\.){3}\d{1,3}(?![\w.:])|(?<![\w:])(?:[0-9a-f]*:){2,}[0-9a-f:.]*(?:%[\w]+)?", value, re.I):
+        for match in re.finditer(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d)|(?<![\w:])(?:[0-9a-f]*:){2,}[0-9a-f:.]*(?:%[\w]+)?", value, re.I):
             try:
                 ipaddress.ip_address(match.group())
             except ValueError:
@@ -117,7 +144,7 @@ class Scrubber:
         if value is None or value == "":
             return value
         if self.sensitive(field):
-            return self.replace(str(value), "FIELD")
+            return self.replace(str(value), field_kind(field))
         if isinstance(value, str):
             # Sentinel CSV cells and JSON properties commonly contain nested JSON.
             if value.lstrip().startswith(("{", "[")):
@@ -164,12 +191,15 @@ class Scrubber:
                 dialect = csv.Sniffer().sniff(source[:8192], delimiters=",;\t")
             except csv.Error:
                 dialect = csv.excel
-            rows = list(csv.reader(io.StringIO(source, newline=""), dialect, strict=True))
+            # Sniffer can incorrectly disable escaped double quotes when a
+            # quoted field also contains newlines or an adjacent empty field.
+            # Sentinel exports use standard CSV quote escaping.
+            rows = list(csv.reader(io.StringIO(source, newline=""), dialect, strict=True, doublequote=True))
             if not rows or not rows[0]:
                 raise ValueError("CSV export has no header row.")
             header = rows[0]
             out = io.StringIO(newline="")
-            writer = csv.writer(out, dialect)
+            writer = csv.writer(out, dialect, doublequote=True)
             writer.writerow([self.text(k) for k in header])
             for row in rows[1:]:
                 if len(row) != len(header):

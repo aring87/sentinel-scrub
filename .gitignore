@@ -1,6 +1,12 @@
 __pycache__/
+node_modules/
 *.py[cod]
 *.vault
 .test-vault/
 .qa-vault/
+.qa_preview.py
+.qa-preview.log
+.qa_ocr.ps1
+outputs/
+.qa-dense-*.json
 scrubbed-*

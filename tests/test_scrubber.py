@@ -11,6 +11,32 @@ from scrubber.vault import Vault, protect
 
 
 class ScrubberTests(unittest.TestCase):
+    def test_ip_addresses_next_to_labels_ports_and_sentence_punctuation(self):
+        source = "SourceIP:192.0.2.10:443; reviewed connection to 198.51.100.5."
+        result = Scrubber().scrub(source, ".txt")
+        self.assertNotIn("192.0.2.10", result.text)
+        self.assertNotIn("198.51.100.5", result.text)
+        self.assertIn(":443;", result.text)
+        self.assertEqual(restore(result.text, result.mapping), source)
+        self.assertNotIn("1.2.3.4", Scrubber().scrub("1.2.3.4.5", ".txt").mapping.values())
+
+    def test_quoted_multiline_unicode_next_to_empty_fields(self):
+        stream = io.StringIO(newline="")
+        writer = csv.writer(stream, quoting=csv.QUOTE_ALL)
+        writer.writerow(["TimeGenerated", "UserName", "UserPrincipalName", "Computer", "Message_s", "Empty_s", "PhoneNumber", "Count_d", "Type"])
+        for i in range(24):
+            writer.writerow(["2026-12-07T14:00:00.000Z", "Zoë Example", "avery@example.test", "LAB01",
+                             'Synthetic note, quoted "test"\nReviewed event from 192.0.2.10.', "", "202-555-0102", i % 3, "CustomUnicode_CL"])
+        result = Scrubber().scrub(stream.getvalue(), ".csv")
+        rows = list(csv.reader(io.StringIO(result.text), doublequote=True))
+        self.assertEqual(len(rows), 25)
+        self.assertTrue(all(len(row) == 9 for row in rows))
+        self.assertEqual(rows[1][0], "2026-12-07T14:00:00.000Z")
+        self.assertEqual(rows[1][5], "")
+        self.assertIn('quoted "test"\n', rows[1][4])
+        self.assertNotIn("Zoë Example", result.text)
+        self.assertNotIn("192.0.2.10", result.text)
+
     def test_repeated_email_and_query_restoration(self):
         result = Scrubber().scrub("alice@example.test alice@example.test", ".txt")
         self.assertEqual(len(result.mapping), 1)

@@ -1,0 +1,12 @@
+SYNTHETIC TEST DATA ONLY — no real people, credentials, or events.
+TimeGenerated=2026-12-07T14:00:00Z EventID=4625 severity=Medium
+User avery.example@example.test signed in from 192.0.2.10 and 2001:db8::25.
+hostname=LAB-LAPTOP-01 username=avery.example
+tenantid=11111111-2222-4333-8444-555555555555 incidentid=DEMO-9001
+Destination portal.example.test / https://portal.example.test/login?ticket=DEMO
+Phone: 202-555-0101; invalid SSN-shaped test value: 000-12-3456
+password=FAKE-PASSWORD-DO-NOT-USE Bearer FAKE-NONFUNCTIONAL-DEMO-TOKEN
+Path: C:\Users\avery.example\Documents\fictional-report.txt
+Custom-rule exercise: PROJECT-CANARY-DEMO is owned by Avery Example.
+Free-text exercise: address is 100 Fictional Example Lane, Demo City.
+Ordinary context: 3 failed sign-ins, error 50126, medium severity.

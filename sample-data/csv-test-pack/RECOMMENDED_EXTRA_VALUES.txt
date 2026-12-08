@@ -1,0 +1,32 @@
+avery.demo
+Avery Example
+avery.demo@example.test
+LAB-LAPTOP-01
+morgan.sample
+Morgan Sample
+morgan.sample@example.test
+LAB-SERVER-02
+riley.lab
+Riley Demo
+riley.lab@example.test
+LAB-WORKSTATION-03
+jordan.test
+Jordan Test
+jordan.test@example.test
+LAB-ADMIN-04
+Zoë Example
+Léa Demo
+テスト利用者
+Олена Приклад
+EXAMPLE
+labuser01
+labuser02
+labadmin01
+labsupport01
+rg-fictional-demo
+LAB-COLLECTOR-01
+LAB-LINUX-01
+LAB-LINUX-02
+LAB-LINUX-03
+Fictional Example Client
+PROJECT-CANARY-DEMO

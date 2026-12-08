@@ -1,0 +1,159 @@
+{
+  "all_passed": true,
+  "files": [
+    {
+      "file": "01_SigninLogs_password_spray.csv",
+      "rows": 120,
+      "baseline_replacements": 139,
+      "custom_replacements": 143,
+      "status": "passed"
+    },
+    {
+      "file": "02_SigninLogs_mfa_challenges.csv",
+      "rows": 48,
+      "baseline_replacements": 70,
+      "custom_replacements": 74,
+      "status": "passed"
+    },
+    {
+      "file": "03_SigninLogs_baseline.csv",
+      "rows": 80,
+      "baseline_replacements": 102,
+      "custom_replacements": 106,
+      "status": "passed"
+    },
+    {
+      "file": "04_SecurityEvent_network_logons.csv",
+      "rows": 120,
+      "baseline_replacements": 26,
+      "custom_replacements": 27,
+      "status": "passed"
+    },
+    {
+      "file": "05_SecurityEvent_process_creation.csv",
+      "rows": 60,
+      "baseline_replacements": 30,
+      "custom_replacements": 31,
+      "status": "passed"
+    },
+    {
+      "file": "06_AuditLogs_role_changes.csv",
+      "rows": 48,
+      "baseline_replacements": 114,
+      "custom_replacements": 114,
+      "status": "passed"
+    },
+    {
+      "file": "07_AzureActivity_resource_changes.csv",
+      "rows": 60,
+      "baseline_replacements": 77,
+      "custom_replacements": 86,
+      "status": "passed"
+    },
+    {
+      "file": "08_CommonSecurityLog_firewall.csv",
+      "rows": 120,
+      "baseline_replacements": 19,
+      "custom_replacements": 19,
+      "status": "passed"
+    },
+    {
+      "file": "09_CommonSecurityLog_ipv6.csv",
+      "rows": 48,
+      "baseline_replacements": 28,
+      "custom_replacements": 28,
+      "status": "passed"
+    },
+    {
+      "file": "10_Syslog_linux_auth.csv",
+      "rows": 80,
+      "baseline_replacements": 19,
+      "custom_replacements": 20,
+      "status": "passed"
+    },
+    {
+      "file": "11_SecurityAlert_entities.csv",
+      "rows": 40,
+      "baseline_replacements": 114,
+      "custom_replacements": 114,
+      "status": "passed"
+    },
+    {
+      "file": "12_SecurityIncident_lifecycle.csv",
+      "rows": 36,
+      "baseline_replacements": 57,
+      "custom_replacements": 57,
+      "status": "passed"
+    },
+    {
+      "file": "13_OfficeActivity_mailbox.csv",
+      "rows": 80,
+      "baseline_replacements": 11,
+      "custom_replacements": 11,
+      "status": "passed"
+    },
+    {
+      "file": "14_DeviceProcessEvents.csv",
+      "rows": 90,
+      "baseline_replacements": 27,
+      "custom_replacements": 28,
+      "status": "passed"
+    },
+    {
+      "file": "15_DeviceNetworkEvents.csv",
+      "rows": 100,
+      "baseline_replacements": 26,
+      "custom_replacements": 26,
+      "status": "passed"
+    },
+    {
+      "file": "16_Heartbeat_inventory.csv",
+      "rows": 36,
+      "baseline_replacements": 18,
+      "custom_replacements": 19,
+      "status": "passed"
+    },
+    {
+      "file": "17_Custom_nested_json_CL.csv",
+      "rows": 24,
+      "baseline_replacements": 17,
+      "custom_replacements": 17,
+      "status": "passed"
+    },
+    {
+      "file": "18_Custom_unicode_quotes_CL.csv",
+      "rows": 24,
+      "baseline_replacements": 17,
+      "custom_replacements": 17,
+      "status": "passed"
+    },
+    {
+      "file": "19_SigninLogs_5000_rows.csv",
+      "rows": 5000,
+      "baseline_replacements": 5022,
+      "custom_replacements": 5026,
+      "status": "passed"
+    },
+    {
+      "file": "20_SigninLogs_empty_results.csv",
+      "rows": 0,
+      "baseline_replacements": 0,
+      "custom_replacements": 0,
+      "status": "passed"
+    },
+    {
+      "file": "21_Custom_policy_gap_drill_CL.csv",
+      "rows": 24,
+      "baseline_replacements": 0,
+      "custom_replacements": 14,
+      "status": "passed"
+    },
+    {
+      "file": "22_FORMAT_VARIANT_semicolon.csv",
+      "rows": 24,
+      "baseline_replacements": 46,
+      "custom_replacements": 50,
+      "status": "passed"
+    }
+  ]
+}

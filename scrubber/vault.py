@@ -44,11 +44,12 @@ class Vault:
             raise ValueError("Invalid session ID.")
         return self.root / (session_id + ".vault")
 
-    def save(self, result):
+    def save(self, result, is_demo=False):
         record = {"version": 1, "session_id": result.session_id,
                   "created": datetime.now(timezone.utc).isoformat(),
                   "mapping": result.mapping, "counts": result.counts,
-                  "extension": result.extension, "sanitized": result.text}
+                  "extension": result.extension, "sanitized": result.text,
+                  "is_demo": bool(is_demo)}
         encrypted = protect(json.dumps(record, ensure_ascii=False).encode("utf-8"))
         with self.path(result.session_id).open("xb") as stream:
             stream.write(encrypted)
